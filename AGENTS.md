@@ -21,7 +21,7 @@ Run `npm test` before every commit. The tests run a real build; there is no sepa
 
 | Path | Purpose |
 | --- | --- |
-| `src/_data/site.json` | Site name, URL, description, the contact email and the LinkedIn profile URL (single source) |
+| `src/_data/site.json` | Site name, URL, description, the contact email and the LinkedIn and GitHub profile URLs (single source) |
 | `src/_data/projects.json` | Projects shown on the homepage and `/projects/` |
 | `src/_data/quicklinks.json` | Quick-link groups in the site footer |
 | `src/writing/*.md` | Articles; the file name is the URL slug |
@@ -34,7 +34,7 @@ Run `npm test` before every commit. The tests run a real build; there is no sepa
 
 These are requirements, not preferences. The tests enforce most of them.
 
-- The only contact details are the email and the LinkedIn profile URL in `src/_data/site.json`. Never add a phone number, street or suburb, or another email address.
+- The only contact details are the email and the LinkedIn and GitHub profile URLs in `src/_data/site.json`. Never add a phone number, street or suburb, or another email address.
 - The site may say: CPA, Certified ScrumMaster, UNSW, Sydney. It must not name an employer, client, job title or employment date. LinkedIn appears only as that profile link.
 - Never write anything that says or implies the author is available for work.
 - Do not commit a list of names to avoid. Supply them through the `PRIVACY_BLOCKLIST` environment variable (comma-separated); the "private blocklist" test checks the build against it and never prints a term.
@@ -51,7 +51,7 @@ These are requirements, not preferences. The tests enforce most of them.
 
 ## Engineering rules
 
-- No client-side JavaScript, web fonts, analytics or third-party resources. The tests fail if any appear.
+- No web fonts, analytics or third-party resources. The only client-side JavaScript is the first-party copy-link script on article pages (`src/assets/js/copy-link.js`); no inline scripts or inline handlers. The tests fail if anything else appears.
 - Eleventy is the only dependency. Justify any addition in the pull request.
 - After any dependency change, check that `package-lock.json` has no `"extraneous"` entries; regenerate it with `npx npm@10 install` if it does, or `npm ci` fails on Linux.
 - Keep URLs stable: do not rename a published article file.

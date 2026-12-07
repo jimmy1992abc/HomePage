@@ -15,7 +15,10 @@ const quicklinks = JSON.parse(await readFile(join(root, "src/_data/quicklinks.js
 const articleSources = (await readdir(join(root, "src/writing"))).filter((name) => name.endsWith(".md"));
 
 const LINKEDIN_PROFILE = "https://www.linkedin.com/in/jimmy-chen-oz/";
+const GITHUB_PROFILE = "https://github.com/jimmy1992abc";
+const COPY_LINK_SCRIPT = '<script src="/assets/js/copy-link.js" defer>';
 const OUTBOUND_ALLOWLIST = [
+  GITHUB_PROFILE,
   "https://github.com/jimmy1992abc/afk",
   "https://nestliapp.com",
   "https://github.com/XeroAPI/xero-mcp-server",
@@ -24,7 +27,7 @@ const OUTBOUND_ALLOWLIST = [
   "https://www.clarechen.com.au/",
   LINKEDIN_PROFILE,
 ];
-const TEXT_EXTENSIONS = /\.(html|xml|txt|css|svg)$/;
+const TEXT_EXTENSIONS = /\.(html|xml|txt|css|svg|js)$/;
 
 let out;
 let files;
@@ -159,6 +162,7 @@ test("footer quick links and credentials render", () => {
     for (const group of quicklinks) assert.ok(footer.includes(`>${group.title}</h2>`), `${path}: footer group ${group.title}`);
     for (const link of links) assert.ok(footer.includes(`href="${link.url}"`), `${path}: footer link ${link.url}`);
     assert.ok(footer.includes(`href="${LINKEDIN_PROFILE}"`), `${path}: footer LinkedIn`);
+    assert.ok(footer.includes(`href="${GITHUB_PROFILE}"`), `${path}: footer GitHub`);
     assert.ok(footer.includes('src="/assets/logos/gmail.svg"'), `${path}: footer email icon`);
     assert.match(footer, /Copyright © \d{4} /, `${path}: copyright year`);
   }
@@ -170,6 +174,9 @@ test("footer quick links and credentials render", () => {
     assert.ok(path.startsWith("/assets/logos/") && files.has(path), `credential logo file ${path}`);
   }
   assert.ok(home.includes(`<p class="social"><a href="${LINKEDIN_PROFILE}"`), "homepage LinkedIn link");
+  assert.equal(site.github, GITHUB_PROFILE);
+  const social = home.match(/<p class="social">[\s\S]*?<\/p>/)?.[0] ?? "";
+  assert.ok(social.includes(`href="${GITHUB_PROFILE}"`), "homepage GitHub link");
 });
 
 test("outbound links are allowlisted", () => {
@@ -182,9 +189,13 @@ test("outbound links are allowlisted", () => {
   }
 });
 
-test("no scripts or third-party resources", () => {
+test("no scripts but the copy-link script on articles, and no third-party resources", () => {
+  const articlePages = new Set(articleRoutes().map((route) => `${route}index.html`));
   for (const [path, html] of htmlPages()) {
-    assert.doesNotMatch(html, /<(script|iframe|object|embed)[\s>]/i, path);
+    const scripts = html.match(/<script\b[^>]*>/gi) ?? [];
+    assert.deepEqual(scripts, articlePages.has(path) ? [COPY_LINK_SCRIPT] : [], `${path}: scripts`);
+    assert.doesNotMatch(html, /<script\b[^>]*>[^<]/i, `${path}: inline script`);
+    assert.doesNotMatch(html, /<(iframe|object|embed)[\s>]/i, path);
     assert.doesNotMatch(html, /\s(on\w+|style)="/i, `${path}: inline handler or style`);
     for (const src of attributes(html, "src")) assert.ok(src.startsWith("/"), `${path}: src ${src}`);
     for (const [tag, href] of html.matchAll(/<link\s[^>]*href="([^"]*)"[^>]*>/g)) {
@@ -243,6 +254,25 @@ test("every article and project is rendered", () => {
   }
   const numbers = articleRoutes().map((route) => page(route).match(/No\. (\d+)/)?.[1]);
   assert.equal(new Set(numbers).size, articleSources.length, "article numbers are unique");
+});
+
+test("articles link to their neighbours and carry a hidden copy-link button", () => {
+  const articles = articleRoutes()
+    .map((route) => ({ route, number: Number(page(route).match(/No\. (\d+)/)?.[1]) }))
+    .sort((a, b) => a.number - b.number);
+  articles.forEach(({ route }, index) => {
+    const html = page(route);
+    const nav = html.match(/<nav class="post-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    const previous = articles[index - 1];
+    const next = articles[index + 1];
+    assert.equal(nav.includes('rel="prev"'), Boolean(previous), `${route}: previous link`);
+    assert.equal(nav.includes('rel="next"'), Boolean(next), `${route}: next link`);
+    if (previous) assert.ok(nav.includes(`href="${previous.route}" rel="prev"`), `${route}: previous is ${previous.route}`);
+    if (next) assert.ok(nav.includes(`href="${next.route}" rel="next"`), `${route}: next is ${next.route}`);
+    const button = html.match(/<button class="copy-link"[^>]*>/)?.[0] ?? "";
+    assert.ok(button.includes(`data-url="${site.url}${route}"`), `${route}: copy-link URL`);
+    assert.match(button, /\shidden>$/, `${route}: copy-link hidden until the script runs`);
+  });
 });
 
 test("robots.txt names the sitemap", () => {

@@ -18,7 +18,8 @@
   {
     "title": "Elsewhere",
     "links": [
-      { "label": "Clare Chen", "url": "https://www.clarechen.com.au/" }
+      { "label": "Clare Chen", "url": "https://www.clarechen.com.au/" },
+      { "label": "Nestli", "url": "https://nestliapp.com" }
     ]
   }
 ]

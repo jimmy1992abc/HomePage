@@ -47,11 +47,11 @@ Projects live in `src/_data/projects.json`. Each has an `id` (its anchor on `/pr
 
 ### Change the name, description or email
 
-Edit `src/_data/site.json`. Every page, the feed and the footer read from it. The LinkedIn profile URL lives there too; a change must also be made to `LINKEDIN_PROFILE` in `tests/site.test.mjs`.
+Edit `src/_data/site.json`. Every page, the feed and the footer read from it. The LinkedIn and GitHub profile URLs live there too; a change must also be made to `LINKEDIN_PROFILE` or `GITHUB_PROFILE` in `tests/site.test.mjs`.
 
 ### Edit the footer quick links
 
-The footer columns come from `src/_data/quicklinks.json`: each group has a `title` and a list of `links` with a `label` and a `url`. The Connect column (email and LinkedIn) is in `src/_includes/layouts/base.njk`. An outbound URL must also be added to the allowlist in `tests/site.test.mjs`.
+The footer columns come from `src/_data/quicklinks.json`: each group has a `title` and a list of `links` with a `label` and a `url`. The Connect column (email, LinkedIn and GitHub) is in `src/_includes/layouts/base.njk`. An outbound URL must also be added to the allowlist in `tests/site.test.mjs`.
 
 ## Structure
 
@@ -68,7 +68,7 @@ The footer columns come from `src/_data/quicklinks.json`: each group has a `titl
 | `tests/site.test.mjs` | Build and privacy checks |
 | `.github/workflows/` | `ci.yml` tests pull requests; `deploy.yml` publishes `main` |
 
-The site ships no JavaScript, no web fonts and no third-party requests. Light and dark colour schemes follow the visitor's system setting.
+The site ships no web fonts and no third-party requests. Its only JavaScript is `src/assets/js/copy-link.js`, which shows an article's copy-link button and copies its URL; without it the button stays hidden. Light and dark colour schemes follow the visitor's system setting.
 
 ## Publishing
 
