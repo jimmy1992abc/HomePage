@@ -93,4 +93,4 @@ Research on why multi-agent systems fail points the same way. Cemri and colleagu
 
 What strikes me most about coordinating agents is how little of it is new. Span of control, delegation of authority, segregation of duties, acceptance on evidence and the handover note were all worked out for people long before anyone ran a language model. The new part is that the workers are models, and so is the coordinator. Build the plumbing into the platform. Write the doctrine down. Put the controls where the agents cannot reach them. And keep a person accountable for the result.
 
-*Added on 28 December 2026: [part 3](/writing/who-opens-the-next-window-part-3/) looks at what has changed since, and corrects some of what this part says about Claude Code.*
+*Added on 27 December 2026: [part 3](/writing/who-opens-the-next-window-part-3/) looks at what has changed since, and corrects some of what this part says about Claude Code.*

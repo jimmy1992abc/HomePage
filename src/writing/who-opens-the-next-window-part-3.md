@@ -1,7 +1,7 @@
 ---
 title: "Who opens the next window? Part 3: the one that clears itself"
 description: "A finished AI coding session can now clear its own window and take the next job. This part covers what changed in the work, why a window may be allowed to forget, and which half of it came from the platform."
-date: 2026-12-28
+date: 2026-12-27
 order: 9
 ---
 
