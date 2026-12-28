@@ -21,7 +21,7 @@ Is that something new in Claude, or a rule of AFK's? The rule is AFK's. What mak
 
 **The master goes on from two files.** In part 1, a full master wrote a handover prompt and I started the next one with it. A master with a fixed set of windows now keeps two short files instead, one for my standing rules and one for the state of the work, and a fresh conversation starts from those. This needs no setting. Letting the master clear its own window at a quiet moment does, and that is off by default. None of this gives the master a better memory. It gives it less to remember.
 
-**Small risks can stay open.** Every review finding now gets one of four classes before anyone works on it. What could do serious harm, or goes wrong in ordinary use, is repaired if the change caused it or made it worse. A fix of a few lines goes in with it. The rest is written down with its trigger and left open. In the previous version, putting off a design-level finding stopped a change from merging by itself until the person had decided. The classes are on by default. A change that breaks what it was agreed to do cannot be filed as a small risk.
+**Small risks can stay open.** Every review finding now gets one of four classes before anyone works on it. What could do serious harm, or goes wrong in ordinary use, is repaired if the change caused it or made it worse. A fix of a few lines goes in with it. The rest is written down with its trigger and left open. In the previous version, putting off a design-level finding stopped a change from merging by itself until the person had decided. The classes are on by default. A change that breaks what it was agreed to do cannot be filed as a small risk. Each risk is judged on its own, though, and no rule yet asks what ten of them in the same code amount to together.
 
 ## Why a window may forget
 
@@ -61,11 +61,5 @@ Here are part 2's five missing pieces as they stand today.
 | Succession | The Projects coordinator works from recent messages and saved notes, not its full history | Two files and one command |
 
 Much of the middle column is older than part 2. Projects had a coordinator and a shared memory before AFK had a master at all. What I did not find in Claude Code is a rule for when a session has finished well enough to be forgotten.
-
-## Two thoughts
-
-**The button is not the rule.** Most accounting software will lock a period when somebody clicks the lock. It has no opinion on whether all the bills are in. The business decides who may click, and what has to be finished first. Mods are a button of that kind. The finished record, the 20 seconds and the line that names who allowed it are one user's rules for pressing it. Another team could reasonably choose different ones.
-
-**Small risks have to be added up.** Leaving small risks open will look familiar to an auditor. An audit does not insist on correcting every small error. Those left uncorrected go on a schedule, and before signing, the auditor asks whether they are material together. AFK does the first half. It records each small risk, and the final report lists them. But it judges them one at a time, and no rule asks what ten of them amount to in the same piece of code. Several immaterial errors can make a material one. That gap is in my rule, so no platform will close it for me.
 
 So who opens the next window? In Projects, the coordinator does. In AFK, mostly nobody. The old one writes everything down, forgets it, and starts again with complete confidence. Accountants do that on 1 July. Everyone else does it on 1 January, without the writing down.
